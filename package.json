@@ -1,0 +1,14 @@
+{
+  "name": "monopoly-online",
+  "version": "1.0.0",
+  "description": "Monopoly İstanbul - Online multiplayer",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.16.0"
+  }
+}

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monopoly - İstanbul Online</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ==================== CONNECTION / LOBBY ==================== -->
+    <div id="start-screen">
+      <div class="start-card">
+        <h1 class="start-title">MONOPOLY</h1>
+        <p class="start-sub">İstanbul - Online</p>
+
+        <div id="lobby-section">
+          <div id="connection-form">
+            <input type="text" id="player-name-input" class="p-name" placeholder="Adınız" maxlength="12" value="">
+            <div class="p-picks" style="margin-top:8px;justify-content:center">
+              <div class="color-picks" id="my-color-picks"></div>
+              <div class="shape-picks" id="my-shape-picks"></div>
+            </div>
+            <div style="display:flex;gap:10px;justify-content:center;margin-top:12px">
+              <button id="create-room-btn" class="btn primary">Oda Oluştur</button>
+            </div>
+            <div style="display:flex;gap:8px;justify-content:center;margin-top:10px;align-items:center">
+              <input type="text" id="room-code-input" class="p-name" placeholder="Oda Kodu" maxlength="4" style="width:100px;text-transform:uppercase">
+              <button id="join-room-btn" class="btn success">Katıl</button>
+            </div>
+          </div>
+
+          <div id="room-lobby" style="display:none">
+            <div class="room-code-display" style="font-size:18px;margin-bottom:12px;color:#d4af37">
+              Oda: <strong id="room-code-label"></strong>
+              <span id="room-code-copy" style="cursor:pointer;font-size:14px;margin-left:6px;color:rgba(224,213,176,0.6)" title="Kopyala">📋</span>
+            </div>
+            <div id="lobby-players" style="margin-bottom:16px"></div>
+            <div id="lobby-status" style="font-size:13px;color:rgba(224,213,176,0.6);margin-bottom:10px"></div>
+            <button id="start-game-btn" class="btn primary" style="display:none">Oyuna Başla</button>
+          </div>
+
+          <div id="connection-status" style="margin-top:12px;font-size:12px;color:rgba(224,213,176,0.5)">
+            Sunucuya bağlanılıyor...
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== GAME CONTAINER ==================== -->
+    <div id="game-container" style="display:none">
+      <div id="top-bar" style="position:absolute;top:8px;right:12px;z-index:60;display:flex;gap:8px;align-items:center">
+        <span id="room-code-badge" style="font-size:11px;color:rgba(212,175,55,0.6);background:rgba(0,0,0,0.3);padding:4px 10px;border-radius:6px;border:1px solid rgba(212,175,55,0.1)"></span>
+        <div id="hamburger">
+          <div class="hamburger-line"></div>
+          <div class="hamburger-line"></div>
+          <div class="hamburger-line"></div>
+          <div class="hamburger-menu">
+            <button id="menu-restart">Oyunu Sıfırla</button>
+            <button id="menu-mainmenu">Ana Menü</button>
+          </div>
+        </div>
+      </div>
+      <div id="board"></div>
+      <div id="sidebar">
+        <div class="sidebar-top">
+          <div id="turn-indicator">
+            <span id="turn-player-name"></span> — Sıra Sende
+          </div>
+          <div id="players-panel"></div>
+          <div id="dice-area">
+            <div id="dice1" class="dice">
+              <div class="dice-face" data-face="1"></div>
+            </div>
+            <div id="dice2" class="dice">
+              <div class="dice-face" data-face="1"></div>
+            </div>
+          </div>
+          <div id="controls">
+            <button id="roll-btn" class="btn primary">Zar At</button>
+            <button id="use-jail-card-btn" class="btn success" style="display:none">Kodesten Çık Kartını Kullan</button>
+            <button id="buy-btn" class="btn success" style="display:none">Mülkü Satın Al</button>
+            <button id="pass-btn" class="btn warn" style="display:none">Vazgeç</button>
+            <button id="build-house-btn" class="btn build" style="display:none">Ev Dik ($500K)</button>
+            <button id="build-hotel-btn" class="btn hotel" style="display:none">Otel Dik ($2.5M)</button>
+            <button id="sell-house-btn" class="btn build" style="display:none">Evi Sat</button>
+            <button id="sell-hotel-btn" class="btn hotel" style="display:none">Oteli Sat</button>
+            <button id="mortgage-btn" class="btn warn" style="display:none">İpote Et</button>
+            <button id="unmortgage-btn" class="btn success" style="display:none">İpoteği Çöz</button>
+            <button id="end-turn-btn" class="btn secondary" style="display:none">Sırayı Bitir</button>
+          </div>
+        </div>
+        <div id="log">
+          <div class="log-title">Olaylar</div>
+          <div id="log-entries"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== GAME OVER ==================== -->
+    <div id="game-over" style="display:none">
+      <div class="over-card">
+        <h1>Oyun Bitti!</h1>
+        <div id="winner-display"></div>
+        <button id="restart-btn" class="btn primary">Ana Menü</button>
+      </div>
+    </div>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
